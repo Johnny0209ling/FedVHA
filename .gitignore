@@ -1,35 +1,44 @@
-﻿# Python
+# Python and local environments
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 .venv/
 venv/
 env/
+.pytest_cache/
+.ruff_cache/
 
-# Data and generated outputs
+# Datasets and all generated experiment artifacts
 data/
 log_/
 logs/
 nohup_logs/
 outputs/
+results/
 comparison_figures/
+*_results/
+*_outputs/
 *.log
 *.out
 *.pth
 *.pt
 *.ckpt
-
-# Notebooks / analysis outputs
-.ipynb_checkpoints/
-*_results/
-*_outputs/
+*.csv
+*.tsv
+*.xlsx
+*.tex
+*.npy
+*.npz
+*.pkl
 *.pdf
 *.png
 *.jpg
 *.jpeg
+*.ipynb
+.ipynb_checkpoints/
 
-# OS / editor
+# Local configuration and editor files
+.env
+.env.*
 .DS_Store
 Thumbs.db
 .vscode/

@@ -1,5 +1,6 @@
-import torch.nn as nn
+"""Paper task models, initialized from scratch with PyTorch defaults."""
 
+import torch.nn as nn
 
 VGG_CONFIGS = {
     "VGG16": [
@@ -21,11 +22,13 @@ VGG_CONFIGS = {
         512,
         512,
         "M",
-    ],
+    ]
 }
 
 
 class VGG(nn.Module):
+    """Batch-normalized VGG16 with a 512-512-512-10 classifier."""
+
     def __init__(self, name="VGG16", num_classes=10):
         super().__init__()
         self.features = self._make_layers(VGG_CONFIGS[name])
@@ -38,9 +41,11 @@ class VGG(nn.Module):
         )
 
     def forward(self, x):
+        return self.classifier(self.forward_features(x))
+
+    def forward_features(self, x):
         x = self.features(x)
-        x = x.flatten(1)
-        return self.classifier(x)
+        return x.flatten(1)
 
     @staticmethod
     def _make_layers(config):
@@ -63,6 +68,8 @@ class VGG(nn.Module):
 
 
 class LeNet(nn.Module):
+    """Three 12-channel sigmoid convolutions and a linear classifier for MNIST."""
+
     def __init__(self, num_classes=10):
         super().__init__()
         self.features = nn.Sequential(
@@ -76,18 +83,18 @@ class LeNet(nn.Module):
         self.classifier = nn.Linear(12 * 7 * 7, num_classes)
 
     def forward(self, x):
+        return self.classifier(self.forward_features(x))
+
+    def forward_features(self, x):
         x = self.features(x)
-        x = x.flatten(1)
-        return self.classifier(x)
+        return x.flatten(1)
 
 
 def build_model(name, dataset="cifar10"):
     if dataset == "mnist":
         if name != "LeNet":
-            raise ValueError("MNIST currently supports LeNet")
+            raise ValueError("MNIST requires LeNet")
         return LeNet(num_classes=10)
-    if dataset in {"cifar10", "svhn"}:
-        if name != "VGG16":
-            raise ValueError("CIFAR-10 and SVHN currently support VGG16")
-        return VGG(name="VGG16", num_classes=10)
-    raise ValueError(f"Unsupported dataset: {dataset}")
+    if dataset not in {"cifar10", "svhn"} or name != "VGG16":
+        raise ValueError("CIFAR-10 and SVHN require VGG16")
+    return VGG(name=name, num_classes=10)

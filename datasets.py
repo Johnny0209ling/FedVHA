@@ -21,17 +21,12 @@ class CIFAR10Truncated(Dataset):
         target_transform=None,
         download=False,
     ):
-        dataset = CIFAR10(
-            root,
-            train=train,
-            download=download,
-        )
+        dataset = CIFAR10(root, train=train, download=download)
         data = dataset.data
         targets = np.asarray(dataset.targets)
         if dataidxs is not None:
             data = data[dataidxs]
             targets = targets[dataidxs]
-
         self.data = data
         self.targets = targets
         self.transform = transform
@@ -44,7 +39,7 @@ class CIFAR10Truncated(Dataset):
             image = self.transform(image)
         if self.target_transform is not None:
             target = self.target_transform(target)
-        return image, target
+        return (image, target)
 
     def __len__(self):
         return len(self.data)
